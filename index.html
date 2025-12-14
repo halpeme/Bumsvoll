@@ -1,0 +1,2227 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Essential Meta Tags -->
+    <meta name="description"
+        content="Bumsvoll Giesing – Gemütliche Boazn in München-Giesing. Bier, gute Stimmung & ein Bier-Minispiel. Zugspitzstraße 19, täglich ab 18 Uhr.">
+    <meta name="keywords" content="kneipe, bar, boazn, Bumsvoll, Giesing, Bier, München, opening hours, Zugspitzstraße">
+    <meta name="author" content="Bumsvoll Giesing">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://bumsvoll-giesing.de/">
+
+    <!-- Open Graph Tags for Social Media -->
+    <meta property="og:title" content="Bumsvoll Giesing | Deine Boazn in München">
+    <meta property="og:description"
+        content="Gemütliche Boazn in München-Giesing. Bier, gute Stimmung & ein Bier-Minispiel. Täglich ab 18 Uhr.">
+    <meta property="og:image" content="https://bumsvoll-giesing.de/logo.webp">
+    <meta property="og:url" content="https://bumsvoll-giesing.de/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="de_DE">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bumsvoll Giesing | Deine Boazn in München">
+    <meta name="twitter:description"
+        content="Gemütliche Boazn in München-Giesing. Bier, gute Stimmung & ein Bier-Minispiel.">
+    <meta name="twitter:image" content="https://bumsvoll-giesing.de/logo.webp">
+
+    <!-- Structured Data for Local Business -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BarOrPub",
+        "name": "Bumsvoll Bar",
+        "alternateName": "Bumsvoll Giesing",
+        "image": "https://bumsvoll-giesing.de/logo.webp",
+        "url": "https://bumsvoll-giesing.de",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "Zugspitzstraße 19",
+            "addressLocality": "München",
+            "addressRegion": "Bayern",
+            "postalCode": "81541",
+            "addressCountry": "DE"
+        },
+        "geo": {
+            "@type": "GeoCoordinates",
+            "latitude": 48.1167,
+            "longitude": 11.5833
+        },
+        "openingHoursSpecification": [
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Monday", "Tuesday", "Wednesday"],
+                "opens": "18:00",
+                "closes": "01:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": "Thursday",
+                "opens": "18:00",
+                "closes": "02:00"
+            },
+            {
+                "@type": "OpeningHoursSpecification",
+                "dayOfWeek": ["Friday", "Saturday"],
+                "opens": "18:00",
+                "closes": "03:00"
+            }
+        ],
+        "priceRange": "€-€€",
+        "servesCuisine": "Bar",
+        "amenityFeature": [
+            {"@type": "LocationFeatureSpecification", "name": "Spiele", "value": true},
+            {"@type": "LocationFeatureSpecification", "name": "Hunde erlaubt", "value": true}
+        ],
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.6",
+            "reviewCount": "253"
+        }
+    }
+    </script>
+
+    <title>Bumsvoll Giesing | Gemütliche Boazn in München-Giesing</title>
+    <link rel="icon" href="favicon.ico">
+    <style>
+        /* Import custom font */
+        @font-face {
+            font-family: 'Walbaum Fraktur';
+            src: url('walbaum-fraktur/Walbaum-Fraktur.ttf') format('truetype');
+            font-weight: normal;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Walbaum Fraktur';
+            src: url('walbaum-fraktur/Walbaum-Fraktur-Bold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Walbaum Fraktur Inline';
+            src: url('walbaum-fraktur/Walbaum-Fraktur-Inline-Bold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        @font-face {
+            font-family: 'Walbaum Fraktur Shadow';
+            src: url('walbaum-fraktur/Walbaum-Fraktur-Shadow-Bold.ttf') format('truetype');
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #000;
+            color: #fff;
+            font-family: 'Courier New', monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: clamp(0.5em, 2vw, 1.5em);
+            padding-bottom: 60px;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            padding: clamp(0.5em, 3vw, 2em);
+            width: 100%;
+            max-width: 800px;
+        }
+
+        /* Fluid typography for title */
+        .anaglyph-word {
+            font-family: 'Walbaum Fraktur', serif;
+            font-size: clamp(1.4em, 5vw, 2.5em);
+            display: inline-block;
+            margin-right: 0.15em;
+            letter-spacing: 0.05em;
+            transition: font-size 0.3s ease;
+        }
+
+        #title {
+            margin-top: clamp(0.1em, 1vw, 0.5em);
+            margin-bottom: clamp(0.8em, 3vw, 2em);
+        }
+
+        .address {
+            font-size: clamp(0.95em, 2.5vw, 1em);
+            white-space: pre-line;
+            margin: clamp(0.3em, 1vw, 0.5em) 0;
+        }
+
+        /* Fluid logo sizing */
+        .logo {
+            max-width: clamp(80px, 20vw, 200px);
+            width: 100%;
+            height: auto;
+            margin-bottom: clamp(0em, 1vw, 0.5em);
+            transition: max-width 0.3s ease;
+        }
+
+        h2 {
+            font-size: clamp(1.1rem, 2.5vw, 1.2rem);
+            margin-top: clamp(0.8em, 2vw, 1.5em);
+            margin-bottom: clamp(0.3em, 1vw, 0.5em);
+        }
+
+        .opening-hours {
+            font-size: clamp(0.95rem, 2.5vw, 1rem);
+            margin: 0 auto;
+            max-width: 600px;
+            padding: 0;
+            line-height: 1.1;
+        }
+
+        .opening-hours li {
+            padding: 0.05em 0;
+        }
+
+        .instagram-logo {
+            display: block;
+            margin: 5px auto;
+            max-width: clamp(35px, 8vw, 50px);
+            border-radius: 10%;
+            transition: transform 0.2s ease;
+        }
+
+        .instagram-logo:hover {
+            transform: scale(1.1);
+        }
+
+        .contact-section {
+            display: flex;
+            justify-content: center;
+            gap: clamp(10px, 3vw, 20px);
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .contact-section a {
+            font-size: clamp(0.9em, 2vw, 1em);
+        }
+
+        footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            color: #fff;
+            text-align: center;
+            padding: clamp(8px, 1.5vw, 15px) 0;
+            font-size: clamp(0.7em, 2vw, 0.9em);
+            z-index: 100;
+        }
+
+        footer a {
+            color: #ffcc00;
+            text-decoration: none;
+            margin: 0 clamp(5px, 2vw, 10px);
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ==================== MINI-GAME STYLES ==================== */
+        .minigame-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #1a1a2e;
+            z-index: 500;
+            display: none;
+        }
+
+        .minigame-overlay.active {
+            display: block;
+        }
+
+        .minigame-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            cursor: crosshair;
+        }
+
+        .minigame-controls {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 510;
+        }
+
+        .minigame-btn {
+            background: linear-gradient(135deg, #ffcc00, #ff9500);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .minigame-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
+        }
+
+        .minigame-btn.secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+
+        .minigame-color-picker {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 8px;
+            z-index: 510;
+            background: rgba(0, 0, 0, 0.5);
+            padding: 10px 15px;
+            border-radius: 25px;
+        }
+
+        .color-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.15);
+        }
+
+        .color-btn.active {
+            border-color: #fff;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .game-selection-divider {
+            width: 80%;
+            height: 1px;
+            background: rgba(255, 204, 0, 0.3);
+            margin: 10px 0;
+        }
+
+        .game-selection-label {
+            color: #888;
+            font-size: 0.75em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .minigame-score {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #ffcc00;
+            text-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+            z-index: 510;
+            font-family: 'Courier New', monospace;
+        }
+
+        .minigame-gameover {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(0, 0, 0, 0.9);
+            border: 2px solid #ffcc00;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            z-index: 520;
+            max-width: 90%;
+            width: 320px;
+        }
+
+        .minigame-gameover h2 {
+            color: #ffcc00;
+            font-size: 2rem;
+            margin: 0 0 10px 0;
+            font-family: 'Walbaum Fraktur', serif;
+        }
+
+        .gameover-score {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #fff;
+            margin: 10px 0 20px 0;
+            font-family: 'Courier New', monospace;
+        }
+
+        .gameover-highscore-form {
+            margin: 15px 0;
+        }
+
+        .gameover-highscore-form p {
+            margin: 0 0 10px 0;
+        }
+
+        .gameover-highscore-list {
+            margin-top: 20px;
+        }
+
+        .gameover-highscore-list h3 {
+            color: #ffcc00;
+            font-size: 1rem;
+            margin: 0 0 10px 0;
+        }
+
+        .gameover-highscore-list .highscore-table {
+            width: 100%;
+            font-size: 0.85rem;
+        }
+
+        /* Beer Game Styles */
+        .game-beer {
+            position: absolute;
+            width: clamp(30px, 6vw, 50px);
+            min-width: 25px;
+            min-height: 25px;
+            cursor: pointer;
+            transition: transform 0.1s ease;
+            z-index: 120;
+            user-select: none;
+            padding: 10px;
+            margin: -10px;
+            box-sizing: content-box;
+        }
+
+        .game-beer:hover {
+            transform: scale(1.1);
+        }
+
+        .game-beer:active {
+            transform: scale(0.9);
+        }
+
+        /* Game HUD */
+        .game-hud {
+            position: fixed;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: none;
+            gap: 30px;
+            background: rgba(0, 0, 0, 0.8);
+            padding: 10px 25px;
+            border-radius: 25px;
+            border: 2px solid #ffcc00;
+            z-index: 200;
+            font-family: 'Courier New', monospace;
+        }
+
+        .game-hud.active {
+            display: flex;
+        }
+
+        .hud-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            font-weight: bold;
+        }
+
+        .hud-item span {
+            color: #ffcc00;
+        }
+
+        /* Game Overlays */
+        .game-overlay {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.75);
+            padding: 8px 12px;
+            border-radius: 12px;
+            border: 1px solid #ffcc00;
+            z-index: 200;
+            text-align: center;
+            font-size: 0.85em;
+        }
+
+        .game-overlay.hidden {
+            display: none;
+        }
+
+        .game-overlay.center {
+            top: 50%;
+            left: 50%;
+            right: auto;
+            transform: translate(-50%, -50%);
+        }
+
+        .game-overlay h3 {
+            font-family: 'Walbaum Fraktur', serif;
+            color: #ffcc00;
+            margin: 0 0 8px 0;
+            font-size: clamp(1rem, 3vw, 1.3rem);
+        }
+
+        .game-overlay p {
+            margin: 5px 0;
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+        }
+
+        .game-overlay .final-score {
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: #ffcc00;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+
+        .game-btn {
+            background: linear-gradient(135deg, #ffcc00, #ff9500);
+            color: #000;
+            border: none;
+            padding: 8px 20px;
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+            font-weight: bold;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Courier New', monospace;
+            margin-top: 6px;
+        }
+
+        .game-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 20px rgba(255, 204, 0, 0.5);
+        }
+
+        .game-btn:active {
+            transform: scale(0.95);
+        }
+
+        .game-btn.secondary {
+            background: transparent;
+            border: 1px solid #888;
+            color: #888;
+            margin-top: 8px;
+        }
+
+        .game-btn.secondary:hover {
+            border-color: #ffcc00;
+            color: #ffcc00;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 5px;
+            right: 10px;
+            font-size: 1.5rem;
+            color: #888;
+            cursor: pointer;
+            line-height: 1;
+        }
+
+        .close-btn:hover {
+            color: #fff;
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            background-color: #FFD700;
+            border-radius: 50%;
+            width: 8px;
+            height: 8px;
+            transition: transform 0.8s, opacity 0.8s;
+            opacity: 1;
+        }
+
+        .current-day {
+            color: #ffcc00;
+        }
+
+        /* Highscore Styles */
+        .highscore-container {
+            margin-top: 15px;
+            width: 100%;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .highscore-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+            color: #fff;
+        }
+
+        .highscore-table th {
+            text-align: left;
+            border-bottom: 1px solid #ffcc00;
+            padding: 5px;
+            color: #ffcc00;
+        }
+
+        .highscore-table td {
+            padding: 5px;
+            border-bottom: 1px solid #333;
+        }
+
+        .highscore-table tr:nth-child(1) td {
+            color: #FFD700;
+            font-weight: bold;
+        }
+
+        /* Gold */
+        .highscore-table tr:nth-child(2) td {
+            color: #C0C0C0;
+            font-weight: bold;
+        }
+
+        /* Silver */
+        .highscore-table tr:nth-child(3) td {
+            color: #CD7F32;
+            font-weight: bold;
+        }
+
+        /* Bronze */
+
+        .highscore-input-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .highscore-input {
+            background: rgba(255, 255, 255, 0.15);
+            border: 2px solid #ffcc00;
+            color: #fff;
+            padding: 12px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            width: 180px;
+            font-size: 16px;
+            /* Prevents zoom on iOS */
+            outline: none;
+        }
+
+        .highscore-input:focus {
+            background: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.5);
+        }
+
+        .highscore-submit-btn {
+            background: #ffcc00;
+            color: #000;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+            text-transform: uppercase;
+        }
+
+        .highscore-submit-btn:hover {
+            background: #ffaa00;
+            transform: scale(1.05);
+        }
+
+        /* Game active overlay to block clicks on page content */
+        .game-active-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: 110;
+            display: none;
+            cursor: crosshair;
+        }
+
+        .game-active-overlay.active {
+            display: block;
+        }
+
+        /* Tablet adjustments */
+        @media (max-width: 768px) {
+            body {
+                padding-bottom: 50px;
+            }
+
+            .game-hud {
+                gap: 20px;
+                padding: 8px 20px;
+            }
+        }
+
+        /* Mobile adjustments */
+        @media (max-width: 480px) {
+            body {
+                padding: 0.5em;
+                padding-bottom: 45px;
+            }
+
+            .container {
+                padding: 0.5em;
+            }
+
+            .game-hud {
+                gap: 15px;
+                padding: 6px 15px;
+            }
+
+            .game-beer {
+                width: 35px;
+            }
+
+            /* Compact game overlay for mobile */
+            .game-overlay {
+                padding: 6px 10px;
+                border-radius: 10px;
+            }
+
+            .game-overlay h3 {
+                margin: 0 0 4px 0;
+                font-size: 0.9rem;
+            }
+
+            .game-overlay h3::before,
+            .game-overlay h3::after {
+                content: none;
+            }
+
+            .game-btn {
+                padding: 5px 12px;
+                font-size: 0.7rem;
+                margin-top: 3px;
+            }
+
+            .game-btn.secondary {
+                padding: 3px 10px;
+                font-size: 0.65rem;
+                margin-top: 4px;
+            }
+
+            #game-start-overlay>div {
+                gap: 5px !important;
+            }
+        }
+
+        /* Very small screens */
+        @media (max-width: 320px) {
+            .anaglyph-word {
+                font-size: 1.2em;
+            }
+
+            .contact-section {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        /* Landscape mobile */
+        @media (max-height: 500px) and (orientation: landscape) {
+            body {
+                min-height: auto;
+                padding: 0.5em;
+            }
+
+            .logo {
+                max-width: 60px;
+            }
+
+            #title {
+                margin-bottom: 0.5em;
+            }
+
+            h2 {
+                margin-top: 0.5em;
+            }
+
+        }
+
+        /* Portal Styles */
+        .portal {
+            position: fixed;
+            background: radial-gradient(circle, #00eeff 0%, #0000ff 70%, transparent 100%);
+            box-shadow: 0 0 20px #00eeff;
+            opacity: 0.8;
+            z-index: 100;
+            pointer-events: none;
+            animation: portalPulse 1.5s infinite alternate;
+        }
+
+        @keyframes portalPulse {
+            0% {
+                opacity: 0.6;
+                transform: scale(0.9);
+            }
+
+            100% {
+                opacity: 1;
+                transform: scale(1.1);
+            }
+        }
+
+        .portal-v {
+            width: 100%;
+            height: 20px;
+            left: 0;
+        }
+
+        .portal-h {
+            width: 20px;
+            height: 100%;
+            top: 0;
+        }
+
+        .portal-top {
+            top: 0;
+        }
+
+        .portal-bottom {
+            bottom: 0;
+        }
+
+        .portal-left {
+            left: 0;
+        }
+
+        .portal-right {
+            right: 0;
+        }
+
+        /* Smoke/Ninja Effect */
+        .smoke-puff {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: radial-gradient(circle, rgba(200, 200, 200, 0.8) 0%, rgba(200, 200, 200, 0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 55;
+            /* Below beer */
+            animation: smokeDissipate 0.6s ease-out forwards;
+        }
+
+        @keyframes smokeDissipate {
+            0% {
+                transform: scale(0.5);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        /* Strict scroll lock for game */
+        .game-active-body {
+            height: 100vh !important;
+            width: 100% !important;
+            overflow: hidden !important;
+            position: fixed !important;
+            top: 0 !important;
+            left: 0 !important;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+        }
+
+
+
+        /* Show entire page as blurry background during game */
+        .game-active-body .container {
+            opacity: 0.4;
+            pointer-events: none !important;
+            filter: blur(8px);
+            z-index: 1;
+            /* Below game elements */
+        }
+
+        /* Also blur and fade the footer */
+        .game-active-body footer {
+            opacity: 0.4;
+            pointer-events: none !important;
+            filter: blur(8px);
+            z-index: 1;
+        }
+
+
+        .game-beer {
+            touch-action: none !important;
+            -webkit-touch-callout: none !important;
+            user-select: none !important;
+            -webkit-user-select: none !important;
+        }
+
+        /* Ending screen animation */
+        @keyframes scorePopIn {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        #game-ending-overlay .final-score {
+            animation: scorePopIn 0.5s ease-out;
+        }
+
+        /* ===== SNOW EFFECT ===== */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -20px;
+            color: #fff;
+            font-size: 1em;
+            opacity: 0.6;
+            animation: snowfall linear infinite;
+            text-shadow: 0 0 3px rgba(255, 255, 255, 0.5);
+        }
+
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-20px) rotate(0deg);
+            }
+
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Snow Effect -->
+    <div class="snow-container" id="snow-container"></div>
+
+    <!-- Game Click Blocker (blocks clicks on page content during game) -->
+    <div id="game-active-overlay" class="game-active-overlay"></div>
+
+    <!-- Game Start Overlay (original) -->
+    <div id="game-start-overlay" class="game-overlay">
+        <h3>🍺 Bier!</h3>
+        <div style="display: flex; flex-direction: column; gap: 10px; align-items: center;">
+            <button class="game-btn" id="show-game-select-btn">Spiel starten</button>
+            <button class="game-btn secondary" id="show-highscores-btn"
+                style="padding: 5px 15px; font-size: 0.8em; margin-top: 0;">Highscores</button>
+        </div>
+    </div>
+
+    <!-- Game Selection Overlay -->
+    <div id="game-select-overlay" class="game-overlay center hidden">
+        <h3 style="font-family: 'Walbaum Fraktur', serif; font-size: 1.5rem;">Spiel wählen</h3>
+        <div style="display: flex; flex-direction: column; gap: 12px; align-items: center; margin-top: 15px;">
+            <button class="game-btn" id="start-game-btn"
+                style="font-family: 'Walbaum Fraktur', serif; font-size: 1.3rem; padding: 10px 25px;">
+                Bier
+            </button>
+            <button class="game-btn" id="start-beer-jump-btn"
+                style="font-family: 'Walbaum Fraktur', serif; font-size: 1.3rem; padding: 10px 25px;">
+                Bierjump
+            </button>
+            <button class="game-btn secondary" id="back-to-start-btn"
+                style="padding: 5px 15px; font-size: 0.75em; margin-top: 5px;">Zurück</button>
+        </div>
+    </div>
+
+    <!-- Mini-Game Overlay -->
+    <div id="minigame-overlay" class="minigame-overlay">
+        <div class="minigame-controls">
+            <button class="minigame-btn secondary" id="minigame-restart-btn">Nochmal</button>
+            <button class="minigame-btn" id="minigame-back-btn">Zurück</button>
+        </div>
+    </div>
+
+    <!-- Highscore Overlay (Standalone) -->
+    <div id="highscore-overlay" class="game-overlay center hidden" style="width: 90%; max-width: 500px;">
+        <span class="close-btn" id="close-highscores-btn">&times;</span>
+        <h3>🏆 Highscores</h3>
+        <div class="highscore-container">
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <!-- All Time Column -->
+                <div style="flex: 1; min-width: 130px;">
+                    <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">🏆 Alle Zeit</h4>
+                    <table id="highscore-list-table" class="highscore-table">
+                        <!-- All-time highscores will be inserted here -->
+                    </table>
+                </div>
+                <!-- Today Column -->
+                <div style="flex: 1; min-width: 130px;">
+                    <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">📅 Heute</h4>
+                    <table id="highscore-list-table-daily" class="highscore-table">
+                        <!-- Today's highscores will be inserted here -->
+                    </table>
+                </div>
+            </div>
+        </div>
+        <button class="game-btn secondary" id="close-highscores-btn-text">Schließen</button>
+    </div>
+
+    <!-- Game HUD -->
+    <div id="game-hud" class="game-hud">
+        <div class="hud-item">🍺 <span id="score-display">0</span></div>
+        <div class="hud-item">⏱️ <span id="timer-display">30</span>s</div>
+    </div>
+
+    <!-- Game Ending Screen (shows briefly before highscore) -->
+    <div id="game-ending-overlay" class="game-overlay center hidden" style="width: 90%; max-width: 400px;">
+        <h3 style="font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 15px;">🍺 Zeit abgelaufen! 🍺</h3>
+        <p style="font-size: clamp(1rem, 3vw, 1.2rem); margin: 10px 0;">Du hast gefangen:</p>
+        <div id="ending-score" class="final-score"
+            style="font-size: clamp(3rem, 10vw, 5rem); animation: scorePopIn 0.5s ease-out;">0</div>
+        <p style="font-size: clamp(1.2rem, 3vw, 1.5rem); margin-top: 10px;">Biere!</p>
+    </div>
+
+    <!-- Game Over Overlay -->
+    <div id="game-over-overlay" class="game-overlay center hidden">
+        <span class="close-btn" id="close-game-btn">&times;</span>
+        <h3>Zeit abgelaufen!</h3>
+        <p>Du hast gefangen:</p>
+        <div class="final-score" id="final-score">0</div>
+        <p>Biere! 🍺</p>
+
+        <!-- Highscore Section - Side by Side -->
+        <div id="highscore-section" class="highscore-container" style="max-width: 500px;">
+            <div id="new-highscore-form" style="display: none;">
+                <p style="color: #ffcc00; font-weight: bold;">🏆 Neuer Highscore! 🏆</p>
+                <div class="highscore-input-group">
+                    <input type="text" id="player-name" class="highscore-input" placeholder="Dein Name" maxlength="15">
+                    <button id="submit-score-btn" class="highscore-submit-btn">OK</button>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 15px; justify-content: center;">
+                <!-- All Time Column -->
+                <div style="flex: 1; min-width: 130px;">
+                    <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">🏆 Alle Zeit</h4>
+                    <table id="highscore-table" class="highscore-table">
+                        <!-- All-time highscores will be inserted here -->
+                    </table>
+                </div>
+                <!-- Today Column -->
+                <div style="flex: 1; min-width: 130px;">
+                    <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">📅 Heute</h4>
+                    <table id="highscore-table-daily" class="highscore-table">
+                        <!-- Today's highscores will be inserted here -->
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <button class="game-btn" id="restart-game-btn">Nochmal spielen</button>
+        <button class="game-btn secondary" id="close-game-btn-text">Schließen</button>
+    </div>
+
+    <div class="container">
+        <img src="logo.webp" alt="Bumsvoll Logo" class="logo">
+        <h1 id="title"></h1>
+        <p id="subtitle" class="address"></p>
+        <h2>Öffnungszeiten</h2>
+        <ul style="list-style-type: none; padding: 0;" class="opening-hours">
+            <li><strong>Montag:</strong> 18:00 – 01:00</li>
+            <li><strong>Dienstag:</strong> 18:00 – 01:00</li>
+            <li><strong>Mittwoch:</strong> 18:00 – 01:00</li>
+            <li><strong>Donnerstag:</strong> 18:00 – 02:00</li>
+            <li><strong>Freitag:</strong> 18:00 – 03:00</li>
+            <li><strong>Samstag:</strong> 18:00 – 03:00</li>
+            <li><strong>Sonntag:</strong> Geschlossen</li>
+        </ul>
+        <h2>Kontakt und Reservierungen</h2>
+        <div class="contact-section">
+            <a onclick="location.href='mailto:Bumsvollbar@web.de'">Bumsvollbar@web.de</a>
+            <a href="https://www.instagram.com/bumsvoll/" target="_blank">
+                <img src="instagram.jpg" alt="Instagram" class="instagram-logo">
+            </a>
+        </div>
+    </div>
+    <footer>
+        <p>
+            <a href="impressum.html">Impressum</a> |
+            <a href="datenschutz.html">Datenschutzerklärung</a>
+        </p>
+    </footer>
+
+    <script src="minigames.js"></script>
+    <script>
+        // Title animation
+        const title = document.getElementById('title');
+        const subtitle = document.getElementById('subtitle');
+
+        function wrapWordsInSpans(element, text) {
+            element.innerHTML = text.split(' ').map(word =>
+                `<span class="anaglyph-word">${word}</span>`
+            ).join(' ');
+        }
+
+        wrapWordsInSpans(title, "Bumsvoll Giesing");
+        subtitle.innerHTML = `<a href="https://maps.app.goo.gl/xX2kS7y2ccyB4j8j7" target="_blank" style="text-decoration: none; color: #ffcc00;"> Zugspitzstraße 19<br>81541 München</a>`;
+
+        // ===== SNOW EFFECT =====
+        function createSnow() {
+            const container = document.getElementById('snow-container');
+            const snowflakeCount = 40; // Subtle amount
+
+            for (let i = 0; i < snowflakeCount; i++) {
+                const snowflake = document.createElement('div');
+                snowflake.className = 'snowflake';
+                snowflake.innerHTML = '❄';
+
+                // Random properties for variety
+                const size = Math.random() * 0.8 + 0.4; // 0.4 - 1.2em
+                const left = Math.random() * 100; // 0-100%
+                const delay = Math.random() * 20; // 0-20s delay
+                const duration = Math.random() * 10 + 15; // 15-25s fall time (slow)
+                const opacity = Math.random() * 0.4 + 0.2; // 0.2 - 0.6 (subtle)
+
+                snowflake.style.cssText = `
+                    left: ${left}%;
+                    font-size: ${size}em;
+                    opacity: ${opacity};
+                    animation-duration: ${duration}s;
+                    animation-delay: ${delay}s;
+                `;
+
+                container.appendChild(snowflake);
+            }
+        }
+
+        createSnow();
+        // ===== END SNOW EFFECT =====
+
+        function applyRandomEffect(word) {
+            const duration = 50;
+            const random = Math.random();
+            const redOffset = (random - 0.5) * 15 + Math.sign((random - 0.5) * 15) * 0.1;
+            const blueOffset = (random - 0.3) * 15 + Math.sign((random - 0.3) * 15) * 0.1;
+            const shadow = `${redOffset}px 0 0 #ff0000, ${blueOffset}px 0 0 #00eeff`;
+
+            return new Promise(resolve => {
+                let count = 0;
+                const interval = setInterval(() => {
+                    if (count % 2 === 0) {
+                        word.style.textShadow = shadow;
+                    } else {
+                        word.style.textShadow = 'none';
+                    }
+                    count++;
+                    if (count >= 6) {
+                        clearInterval(interval);
+                        word.style.textShadow = 'none';
+                        resolve();
+                    }
+                }, duration);
+            });
+        }
+
+        async function animateWord(word) {
+            while (true) {
+                await applyRandomEffect(word);
+                await new Promise(resolve => setTimeout(resolve, Math.random() * 3000 + 4000));
+            }
+        }
+
+        const words = document.querySelectorAll('.anaglyph-word');
+        words.forEach(word => animateWord(word));
+
+        // Day highlighting
+        function highlightCurrentDay() {
+            const dayMap = {
+                0: 'Sonntag', 1: 'Montag', 2: 'Dienstag', 3: 'Mittwoch',
+                4: 'Donnerstag', 5: 'Freitag', 6: 'Samstag'
+            };
+            const currentDay = dayMap[new Date().getDay()];
+            const listItems = document.querySelectorAll('.opening-hours li');
+            listItems.forEach(li => {
+                const dayName = li.querySelector('strong').textContent.replace(':', '');
+                if (dayName === currentDay) {
+                    li.classList.add('current-day');
+                }
+            });
+        }
+        document.addEventListener('DOMContentLoaded', highlightCurrentDay);
+
+        // ==================== BEER GAME ====================
+        // Game constants
+        const GAME_DURATION = 60;
+        const BEER_COUNT = 3;
+        const BEER_SIZE = 40;
+
+        // Wave types
+        const WAVE_TYPES = ['normal', 'ghost', 'boss', 'tiny', 'swarm', 'dizzy', 'drunk', 'blinker', 'portal', 'ninja'];
+
+        let gameActive = false;
+        let score = 0;
+        let timeLeft = GAME_DURATION;
+        let timerInterval;
+        let animationFrameId;
+        let beers = [];
+
+        // Delta time for consistent speed across devices
+        let lastFrameTime = 0;
+        const targetFPS = 60;
+        const targetFrameTime = 1000 / targetFPS;
+        let portals = []; // Store portal elements
+        let difficulty = 1;
+        let waveNumber = 0;
+        let currentWaveType = 'normal';
+        let currentWaveAnnouncement = null;
+        let wavePool = []; // Pool for round-robin selection
+
+        // ==================== ZOOM PREVENTION ====================
+        // These handlers block pinch-to-zoom gestures during gameplay
+        // while still allowing single-tap clicks on beers
+        function preventGestureStart(e) { e.preventDefault(); }
+        function preventGestureChange(e) { e.preventDefault(); }
+        function preventGestureEnd(e) { e.preventDefault(); }
+        function preventMultiTouch(e) {
+            // Only block multi-touch (pinch zoom), allow single touches
+            if (e.touches.length > 1) {
+                e.preventDefault();
+            }
+        }
+
+        // Auto-reset zoom to 100% if page somehow gets zoomed during game
+        function resetZoomOnClick() {
+            // Check if page is zoomed using visualViewport API
+            if (window.visualViewport && window.visualViewport.scale > 1.05) {
+                // Reset zoom by manipulating viewport meta tag
+                const viewport = document.querySelector('meta[name="viewport"]');
+                if (viewport) {
+                    // Temporarily allow scaling, then lock it back
+                    viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+                    // Force scroll to top-left to reset any offset
+                    window.scrollTo(0, 0);
+                }
+            }
+        }
+
+        function enableZoomPrevention() {
+            document.addEventListener('gesturestart', preventGestureStart, { passive: false });
+            document.addEventListener('gesturechange', preventGestureChange, { passive: false });
+            document.addEventListener('gestureend', preventGestureEnd, { passive: false });
+            document.addEventListener('touchmove', preventMultiTouch, { passive: false });
+            // Add click listener to auto-reset zoom if it somehow triggers
+            document.addEventListener('click', resetZoomOnClick, true);
+            document.addEventListener('touchstart', resetZoomOnClick, true);
+        }
+
+        function disableZoomPrevention() {
+            document.removeEventListener('gesturestart', preventGestureStart);
+            document.removeEventListener('gesturechange', preventGestureChange);
+            document.removeEventListener('gestureend', preventGestureEnd);
+            document.removeEventListener('touchmove', preventMultiTouch);
+            document.removeEventListener('click', resetZoomOnClick, true);
+            document.removeEventListener('touchstart', resetZoomOnClick, true);
+        }
+
+        // DOM elements
+        const startOverlay = document.getElementById('game-start-overlay');
+        const gameOverOverlay = document.getElementById('game-over-overlay');
+        const gameHud = document.getElementById('game-hud');
+        const scoreDisplay = document.getElementById('score-display');
+        const timerDisplay = document.getElementById('timer-display');
+        const finalScoreDisplay = document.getElementById('final-score');
+        const startBtn = document.getElementById('start-game-btn');
+        const restartBtn = document.getElementById('restart-game-btn');
+        const gameActiveOverlay = document.getElementById('game-active-overlay');
+
+        // Wave announcement
+        function showWaveAnnouncement(text, color = '#ffcc00') {
+            const announcement = document.createElement('div');
+            announcement.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                font-family: 'Walbaum Fraktur', serif;
+                font-size: clamp(1.5rem, 5vw, 3rem);
+                color: ${color};
+                text-shadow: 0 0 20px ${color};
+                z-index: 300;
+                pointer-events: none;
+                animation: waveAnnounce 1.5s ease-out forwards;
+            `;
+            announcement.textContent = text;
+            document.body.appendChild(announcement);
+            currentWaveAnnouncement = announcement;
+            setTimeout(() => {
+                if (announcement.parentNode) {
+                    announcement.remove();
+                }
+                if (currentWaveAnnouncement === announcement) {
+                    currentWaveAnnouncement = null;
+                }
+            }, 1500);
+        }
+
+        // Add wave announcement animation
+        const waveStyle = document.createElement('style');
+        waveStyle.textContent = `
+            @keyframes waveAnnounce {
+                0% { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+                20% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+                80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                100% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+            }
+            .boss-health-bar {
+                position: fixed;
+                width: 60px;
+                height: 8px;
+                background: #333;
+                border-radius: 4px;
+                border: 1px solid #ffcc00;
+                overflow: hidden;
+                z-index: 60;
+                pointer-events: none;
+            }
+            .boss-health-fill {
+                height: 100%;
+                background: linear-gradient(90deg, #ff0000, #ffcc00);
+                transition: width 0.2s ease;
+            }
+            .boss-lives {
+                position: fixed;
+                color: #ffcc00;
+                font-weight: bold;
+                font-size: 14px;
+                text-shadow: 0 0 5px #000;
+                z-index: 60;
+                pointer-events: none;
+            }
+        `;
+        document.head.appendChild(waveStyle);
+
+        // Beer class for Moorhuhn-style movement
+        class Beer {
+            constructor(waveType = 'normal') {
+                this.waveType = waveType;
+                this.element = document.createElement('img');
+                this.element.src = 'Beer.png';
+                this.element.className = 'game-beer';
+                this.element.draggable = false;
+
+                // Wave-specific settings
+                this.lives = 1;
+                this.maxLives = 1;
+                this.healthBar = null;
+                this.livesDisplay = null;
+                this.speedMultiplier = 1;
+                this.crazyMultiplier = 1;
+
+
+
+                // Rotational properties for Dizzy wave
+                this.rotation = 0;
+                this.rotationSpeed = 0;
+
+                // Opacity properties for Blinker wave
+                this.opacity = 1;
+                this.opacitySpeed = 0.05;
+                this.isBlinking = false;
+
+                this.applyWaveType(waveType);
+
+                // Random starting position (with safe margins)
+                const safeMargin = this.size + 10;
+                this.x = Math.random() * (window.innerWidth - safeMargin * 2) + safeMargin;
+                this.y = Math.random() * (window.innerHeight - safeMargin * 2 - 100) + 80;
+
+                // Moorhuhn-style movement
+                // 15% slower base speed + calibrated for delta-time (60fps reference)
+                const baseSpeed = Math.random() * 1.53 + 1.15; // was 1.8 + 1.35, now 15% less
+                this.speed = baseSpeed * difficulty * this.speedMultiplier;
+                this.angle = Math.random() * Math.PI * 2;
+                this.vx = Math.cos(this.angle) * this.speed;
+                this.vy = Math.sin(this.angle) * this.speed;
+
+                // Direction changes
+                this.turnSpeed = 0; // For boomerang effect
+                if (waveType === 'dizzy') {
+                    this.turnSpeed = (Math.random() * 0.05 + 0.02) * (Math.random() < 0.5 ? 1 : -1);
+                }
+
+                // Ninja properties
+                this.teleportTimer = 0;
+                this.nextTeleportTime = Math.random() * 120 + 60; // 1-2 seconds initially
+                if (waveType === 'ninja') {
+                    this.nextTeleportTime = Math.random() * 30 + 42; // 0.7 - 1.2 seconds
+                }
+
+                this.directionChangeTimer = 0;
+                this.directionChangeInterval = (Math.random() * 60 + 30) / (difficulty * this.crazyMultiplier);
+
+                // Wobble effect
+                this.wobbleOffset = Math.random() * Math.PI * 2;
+                this.wobbleSpeed = (Math.random() * 0.1 + 0.05) * difficulty * this.crazyMultiplier;
+                this.wobbleIntensity = 0.5 * difficulty * this.crazyMultiplier;
+
+                this.updatePosition();
+                document.body.appendChild(this.element);
+
+                // Click handler
+                this.element.addEventListener('click', (e) => this.onClick(e));
+            }
+
+            applyWaveType(type) {
+                this.size = Math.max(20, BEER_SIZE / Math.sqrt(difficulty));
+
+                switch (type) {
+                    case 'ghost':
+                        this.element.style.opacity = '0.25';
+                        this.element.style.filter = 'blur(1px) brightness(1.5)';
+                        this.speedMultiplier = 1.3;
+                        break;
+
+                    case 'boss':
+                        this.size = 80;
+                        this.lives = 10;
+                        this.maxLives = 10;
+                        this.speedMultiplier = 0.6;
+                        this.crazyMultiplier = 1.5;
+                        this.element.style.filter = 'drop-shadow(0 0 10px #ffcc00) saturate(1.5)';
+
+                        // Create health bar
+                        this.healthBar = document.createElement('div');
+                        this.healthBar.className = 'boss-health-bar';
+                        this.healthBar.innerHTML = '<div class="boss-health-fill" style="width: 100%"></div>';
+                        document.body.appendChild(this.healthBar);
+
+                        this.livesDisplay = document.createElement('div');
+                        this.livesDisplay.className = 'boss-lives';
+                        this.livesDisplay.textContent = `❤️ ${this.lives}`;
+                        document.body.appendChild(this.livesDisplay);
+                        break;
+
+                    case 'tiny':
+                        this.size = 18;
+                        this.speedMultiplier = 2;
+                        this.crazyMultiplier = 2;
+                        break;
+
+                    case 'swarm':
+                        this.size = 28;
+                        this.speedMultiplier = 1.2;
+                        break;
+
+                    case 'dizzy':
+                        this.size = 35;
+                        this.rotationSpeed = (Math.random() * 15 + 10) * (Math.random() < 0.5 ? 1 : -1);
+                        this.speedMultiplier = 1.2;
+                        break;
+
+                    case 'portal':
+                        this.size = 35;
+                        this.speedMultiplier = 1.3;
+                        this.element.style.filter = 'hue-rotate(180deg) drop-shadow(0 0 5px #00eeff)';
+                        break;
+
+                    case 'ninja':
+                        this.size = 35;
+                        this.speedMultiplier = 1.5; // Fast moving
+                        this.element.style.filter = 'grayscale(100%) brightness(0.8) drop-shadow(0 0 5px #333)';
+                        break;
+
+                    case 'drunk':
+                        this.size = 40;
+                        this.crazyMultiplier = 4; // Extreme wobble
+                        this.speedMultiplier = 1.2;
+                        this.element.style.filter = 'hue-rotate(90deg)'; // Greenish tint
+                        break;
+
+                    case 'blinker':
+                        this.size = 35;
+                        this.isBlinking = true;
+                        this.strobeTimer = 0;
+                        this.strobeInterval = Math.random() * 20 + 5; // Initial random interval
+                        this.speedMultiplier = 1.1;
+                        break;
+                }
+
+                this.element.style.width = this.size + 'px';
+            }
+
+            updatePosition() {
+                this.element.style.left = this.x + 'px';
+                this.element.style.top = this.y + 'px';
+
+                if (this.rotationSpeed !== 0) {
+                    this.element.style.transform = `rotate(${this.rotation}deg)`;
+                }
+
+                if (this.isBlinking) {
+                    this.element.style.opacity = this.opacity;
+                    // Only clickable when visible enough
+                    this.element.style.pointerEvents = this.opacity > 0.3 ? 'auto' : 'none';
+                }
+
+                // Update boss health bar position
+                if (this.healthBar) {
+                    this.healthBar.style.left = (this.x + this.size / 2 - 30) + 'px';
+                    this.healthBar.style.top = (this.y + this.size + 5) + 'px';
+                    // Hide health bar when strobing off
+                    if (this.isBlinking) {
+                        this.healthBar.style.opacity = this.opacity;
+                    }
+                }
+                if (this.livesDisplay) {
+                    this.livesDisplay.style.left = (this.x + this.size / 2 - 15) + 'px';
+                    this.livesDisplay.style.top = (this.y - 20) + 'px';
+                    // Hide lives display when strobing off
+                    if (this.isBlinking) {
+                        this.livesDisplay.style.opacity = this.opacity;
+                    }
+                }
+            }
+
+            update(dtMultiplier = 1) {
+                // dtMultiplier normalizes movement to 60fps
+                // dtMultiplier = 1 at 60fps, 2 at 30fps, etc.
+
+                // Update rotation for Dizzy wave
+                if (this.rotationSpeed !== 0) {
+                    this.rotation += this.rotationSpeed * dtMultiplier;
+                }
+
+                // Update blinking for Blinker wave
+                // Update blinking for Blinker/Strobe wave
+                if (this.isBlinking) {
+                    this.strobeTimer++;
+                    if (this.strobeTimer >= this.strobeInterval) {
+                        this.strobeTimer = 0;
+                        // Toggle visibility state randomly
+                        const isVisible = Math.random() > 0.4; // 60% chance to be visible
+                        this.opacity = isVisible ? 1 : 0.05;
+
+                        // Randomize next interval (make it erratic)
+                        // Visible phases are shorter, invisible phases vary
+                        this.strobeInterval = isVisible ? (Math.random() * 10 + 5) : (Math.random() * 30 + 10);
+
+                        // Glitch effect: Small position jump when reappearing
+                        if (isVisible && Math.random() > 0.5) {
+                            this.x += (Math.random() - 0.5) * 20;
+                            this.y += (Math.random() - 0.5) * 20;
+                        }
+                    }
+                }
+
+                // Boomerang logic for Dizzy wave
+                if (this.waveType === 'dizzy') {
+                    // Constant turning to create arcs/circles
+                    const angle = Math.atan2(this.vy, this.vx);
+                    const newAngle = angle + this.turnSpeed;
+                    const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                    this.vx = Math.cos(newAngle) * speed;
+                    this.vy = Math.sin(newAngle) * speed;
+                }
+
+                this.wobbleOffset += this.wobbleSpeed * dtMultiplier;
+                const wobbleX = Math.sin(this.wobbleOffset) * this.wobbleIntensity;
+                const wobbleY = Math.cos(this.wobbleOffset * 1.3) * this.wobbleIntensity * 0.6;
+
+                this.x += (this.vx + wobbleX) * dtMultiplier;
+                this.y += (this.vy + wobbleY) * dtMultiplier;
+
+                // Bounce off edges (unless Portal wave)
+                const padding = 5;
+                const maxX = window.innerWidth - this.size - padding;
+                const maxY = window.innerHeight - this.size - 70;
+                const minX = padding;
+                const minY = 60;
+
+                if (this.waveType === 'portal') {
+                    // Portal logic: wrap around screen
+                    const screenWidth = window.innerWidth;
+                    const screenHeight = window.innerHeight;
+
+                    if (this.x > screenWidth) this.x = -this.size;
+                    else if (this.x < -this.size) this.x = screenWidth;
+
+                    if (this.y > screenHeight) this.y = -this.size;
+                    else if (this.y < -this.size) this.y = screenHeight;
+
+                } else {
+                    // Standard bounce logic
+                    if (this.x <= minX || this.x >= maxX) {
+                        this.vx *= -1;
+                        this.x = Math.max(minX, Math.min(this.x, maxX));
+                        this.vy += (Math.random() - 0.5) * 0.5;
+
+                        // Dizzy: randomly flip turn direction on bounce
+                        if (this.waveType === 'dizzy' && Math.random() < 0.5) {
+                            this.turnSpeed *= -1;
+                        }
+                    }
+
+                    if (this.y <= minY || this.y >= maxY) {
+                        this.vy *= -1;
+                        this.y = Math.max(minY, Math.min(this.y, maxY));
+                        this.vx += (Math.random() - 0.5) * 0.5;
+
+                        // Dizzy: randomly flip turn direction on bounce
+                        if (this.waveType === 'dizzy' && Math.random() < 0.5) {
+                            this.turnSpeed *= -1;
+                        }
+                    }
+                }
+
+                // Random direction changes
+                this.directionChangeTimer++;
+                if (this.directionChangeTimer >= this.directionChangeInterval) {
+                    this.directionChangeTimer = 0;
+                    this.directionChangeInterval = (Math.random() * 80 + 40) / this.crazyMultiplier;
+
+                    const speedMult = Math.random() * 0.6 + 0.7;
+                    this.vx *= speedMult;
+                    this.vy *= speedMult;
+                    this.vx += (Math.random() - 0.5) * 2 * this.crazyMultiplier;
+                    this.vy += (Math.random() - 0.5) * 2 * this.crazyMultiplier;
+
+                    const currentSpeed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                    const maxSpeed = 4 * this.speedMultiplier;
+                    if (currentSpeed > maxSpeed) {
+                        this.vx = (this.vx / currentSpeed) * maxSpeed;
+                        this.vy = (this.vy / currentSpeed) * maxSpeed;
+                    } else if (currentSpeed < 1) {
+                        this.vx = (this.vx / currentSpeed) * 1.5;
+                        this.vy = (this.vy / currentSpeed) * 1.5;
+                    }
+                }
+
+                if (this.waveType === 'ninja') {
+                    this.teleportTimer++;
+                    if (this.teleportTimer >= this.nextTeleportTime) {
+                        this.teleport();
+                        this.teleportTimer = 0;
+                        this.nextTeleportTime = Math.random() * 30 + 42; // 0.7 - 1.2 seconds
+                    }
+                }
+
+                this.updatePosition();
+            }
+
+            teleport() {
+                // Smoke at old position
+                this.createSmoke(this.x, this.y);
+
+                // New random position
+                const safeMargin = this.size + 10;
+                this.x = Math.random() * (window.innerWidth - safeMargin * 2) + safeMargin;
+                this.y = Math.random() * (window.innerHeight - safeMargin * 2 - 100) + 80;
+
+                // Smoke at new position
+                this.createSmoke(this.x, this.y);
+
+                this.updatePosition();
+            }
+
+            createSmoke(x, y) {
+                const smoke = document.createElement('div');
+                smoke.className = 'smoke-puff';
+                smoke.style.left = (x + this.size / 2 - 25) + 'px';
+                smoke.style.top = (y + this.size / 2 - 25) + 'px';
+                document.body.appendChild(smoke);
+                setTimeout(() => smoke.remove(), 600);
+            }
+
+            onClick(e) {
+                if (!gameActive) return;
+                e.stopPropagation();
+
+                // Handle multi-hit boss
+                if (this.lives > 1) {
+                    this.lives--;
+                    // No score for hits, only for kill
+                    // score++; 
+                    // scoreDisplay.textContent = score;
+
+                    // Update health bar
+                    if (this.healthBar) {
+                        const fill = this.healthBar.querySelector('.boss-health-fill');
+                        fill.style.width = (this.lives / this.maxLives * 100) + '%';
+                    }
+                    if (this.livesDisplay) {
+                        this.livesDisplay.textContent = `❤️ ${this.lives}`;
+                    }
+
+                    // Boss reaction: Speed up significantly and shrink
+                    this.vx *= 2.5;
+                    this.vy *= 2.5;
+                    this.size *= 0.9;
+                    this.element.style.width = this.size + 'px';
+
+                    // Dodge effect: Jump away from click
+                    const angle = Math.atan2(this.y - e.clientY, this.x - e.clientX);
+                    this.x += Math.cos(angle) * 60;
+                    this.y += Math.sin(angle) * 60;
+                    this.updatePosition();
+
+                    // Visual feedback - shake and flash
+                    this.element.style.transform = 'scale(0.9)';
+                    this.element.style.filter = 'drop-shadow(0 0 20px #ff0000) brightness(2)';
+                    setTimeout(() => {
+                        if (this.element) {
+                            this.element.style.transform = 'scale(1)';
+                            this.element.style.filter = 'drop-shadow(0 0 10px #ffcc00) saturate(1.5)';
+                        }
+                    }, 100);
+
+                    // Small particle burst
+                    this.createExplosion(6);
+                    return;
+                }
+
+                // Full kill - Give 3 points total (9 for Boss)
+                const points = this.waveType === 'boss' ? 9 : 3;
+                score += points;
+                // Difficulty is now updated per wave, not per kill
+                scoreDisplay.textContent = score;
+
+                this.createExplosion(12);
+                this.remove();
+
+                const index = beers.indexOf(this);
+                if (index > -1) {
+                    beers.splice(index, 1);
+                }
+
+                // Make remaining beers crazier
+                beers.forEach(beer => {
+                    beer.speed *= 1.06;
+                    beer.vx *= 1.06;
+                    beer.vy *= 1.06;
+                    beer.wobbleIntensity *= 1.08;
+                    beer.wobbleSpeed *= 1.05;
+                    beer.directionChangeInterval *= 0.95;
+
+                    if (beer.waveType !== 'boss') {
+                        beer.size = Math.max(14, beer.size * 0.97);
+                        beer.element.style.width = beer.size + 'px';
+                    }
+                });
+
+                // Spawn new wave when all beers are caught
+                if (beers.length === 0) {
+                    cleanupPortals(); // Remove portals if current wave was portal
+                    spawnNewWave();
+                }
+            }
+
+            createExplosion(count = 12) {
+                for (let i = 0; i < count; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'particle';
+                    particle.style.left = (this.x + this.size / 2) + 'px';
+                    particle.style.top = (this.y + this.size / 2) + 'px';
+                    particle.style.width = '6px';
+                    particle.style.height = '6px';
+
+                    // Wave-specific particle color
+                    if (this.waveType === 'ghost') {
+                        particle.style.backgroundColor = '#88ffff';
+                    } else if (this.waveType === 'boss') {
+                        particle.style.backgroundColor = '#ff4444';
+                    } else if (this.waveType === 'drunk') {
+                        particle.style.backgroundColor = '#88ff88';
+                    }
+
+                    document.body.appendChild(particle);
+
+                    const angle = (Math.random() * Math.PI * 2);
+                    const distance = Math.random() * 60 + 30;
+
+                    requestAnimationFrame(() => {
+                        particle.style.transform = `translate(${Math.cos(angle) * distance}px, ${Math.sin(angle) * distance}px)`;
+                        particle.style.opacity = '0';
+                    });
+
+                    setTimeout(() => particle.remove(), 800);
+                }
+            }
+
+            remove() {
+                this.element.remove();
+                if (this.healthBar) this.healthBar.remove();
+                if (this.livesDisplay) this.livesDisplay.remove();
+            }
+        }
+
+        function spawnNewWave() {
+            waveNumber++;
+
+            // Progressive Difficulty: Increase speed by 3% per wave
+            // Cap at 3.5x to prevent game breaking
+            difficulty = Math.min(3.5, 1 + (waveNumber * 0.03));
+
+            // Pick wave type (Round Robin)
+            let waveType;
+
+            if (waveNumber === 1) {
+                waveType = 'normal';
+            } else if (waveNumber % 5 === 0) {
+                // Every 5th wave is a boss
+                waveType = 'boss';
+            } else {
+                // Use pool
+                if (wavePool.length === 0) {
+                    refillWavePool();
+                }
+                waveType = wavePool.pop();
+            }
+
+            currentWaveType = waveType;
+
+            // Setup Portals if needed
+            if (waveType === 'portal') {
+                createPortals();
+            }
+
+            // Announce wave
+            const announcements = {
+                'normal': [`Welle ${waveNumber}!`, '#ffcc00'],
+                'ghost': ['👻 Geisterbiere!', '#88ffff'],
+                'boss': ['🍺 BOSS BIER!', '#ff4444'],
+                'tiny': ['🐜 Winzlinge!', '#88ff88'],
+                'swarm': ['🐝 Schwarm!', '#ffaa00'],
+                'dizzy': ['🌀 Dizzy!', '#ff00ff'],
+                'drunk': ['🥴 Betrunken!', '#00ff00'],
+                'blinker': ['👁️ Blinker!', '#ffffff'],
+                'portal': ['???? PORTAL ????', '#00eeff'],
+                'ninja': ['🥷 NINJA!', '#888888']
+            };
+
+            const [text, color] = announcements[waveType] || announcements['normal'];
+            showWaveAnnouncement(text, color);
+
+            // Spawn beers based on wave type
+            setTimeout(() => {
+                let count;
+                switch (waveType) {
+                    case 'boss':
+                        count = 1;
+                        break;
+                    case 'tiny':
+                        count = 5;
+                        break;
+                    case 'swarm':
+                        count = 5;
+                        break;
+                    case 'dizzy':
+                    case 'drunk':
+                    case 'blinker':
+                    case 'portal':
+                    case 'ninja':
+                        count = 3;
+                        break;
+                    default:
+                        count = BEER_COUNT;
+                }
+
+                // 20% chance for +1 bonus beer (non-boss waves only)
+                if (waveType !== 'boss' && Math.random() < 0.2) {
+                    count++;
+                }
+
+                for (let i = 0; i < count; i++) {
+                    beers.push(new Beer(waveType));
+                }
+            }, 500);
+        }
+
+        function createPortals() {
+            const positions = ['top', 'bottom', 'left', 'right'];
+            positions.forEach(pos => {
+                const el = document.createElement('div');
+                el.className = `portal portal-${pos.match(/top|bottom/) ? 'v' : 'h'} portal-${pos}`;
+                document.body.appendChild(el);
+                portals.push(el);
+            });
+        }
+
+        function cleanupPortals() {
+            portals.forEach(el => el.remove());
+            portals = [];
+        }
+
+        // Game functions
+
+
+        function startGame() {
+            score = 0;
+            timeLeft = GAME_DURATION;
+            gameActive = true;
+            difficulty = 1;
+            waveNumber = 0;
+
+            scoreDisplay.textContent = '0';
+            timerDisplay.textContent = timeLeft;
+            startOverlay.classList.add('hidden');
+            gameOverOverlay.classList.add('hidden');
+            gameHud.classList.add('active');
+            gameActiveOverlay.classList.add('active');
+            document.body.classList.add('game-active-body');
+            enableZoomPrevention(); // Block pinch-to-zoom during game
+
+            // Spawn first wave
+            spawnNewWave();
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                timerDisplay.textContent = timeLeft;
+                if (timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+
+            lastFrameTime = performance.now();
+            requestAnimationFrame(gameLoop);
+        }
+
+        function refillWavePool() {
+            // All special wave types
+            const pool = ['ghost', 'tiny', 'swarm', 'dizzy', 'drunk', 'blinker', 'portal', 'ninja'];
+
+            // Shuffle
+            for (let i = pool.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [pool[i], pool[j]] = [pool[j], pool[i]];
+            }
+
+            wavePool = pool;
+            console.log('Refilled Wave Pool:', wavePool);
+        }
+
+        function gameLoop(currentTime) {
+            if (!gameActive) return;
+
+            // Calculate delta time multiplier (1.0 at 60fps)
+            const deltaTime = currentTime - lastFrameTime;
+            lastFrameTime = currentTime;
+            const dtMultiplier = Math.min(deltaTime / targetFrameTime, 3); // Cap at 3x to prevent huge jumps
+
+            beers.forEach(beer => beer.update(dtMultiplier));
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        const submitScoreBtn = document.getElementById('submit-score-btn');
+        const playerNameInput = document.getElementById('player-name');
+        const newHighscoreForm = document.getElementById('new-highscore-form');
+        const highscoreTable = document.getElementById('highscore-table');
+        const highscoreTableDaily = document.getElementById('highscore-table-daily');
+
+        // Highscore functions
+        async function fetchHighscores(daily = false) {
+            try {
+                const url = daily ? 'highscore.php?daily=true' : 'highscore.php';
+                const response = await fetch(url);
+                const scores = await response.json();
+                return scores;
+            } catch (e) {
+                console.error('Error fetching highscores:', e);
+                return [];
+            }
+        }
+
+        async function submitHighscore(name, score) {
+            try {
+                const response = await fetch('highscore.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, score })
+                });
+                const result = await response.json();
+                if (result.profanity) {
+                    return { profanity: true };
+                }
+                return result.success ? { scores: result.scores } : null;
+            } catch (e) {
+                console.error('Error submitting score:', e);
+                return null;
+            }
+        }
+
+        function renderHighscores(scores, tableElement) {
+            tableElement.innerHTML = '';
+            if (scores.length === 0) {
+                tableElement.innerHTML = '<tr><td colspan="3" style="color: #666; font-style: italic;">Keine Einträge</td></tr>';
+                return;
+            }
+
+            scores.slice(0, 10).forEach((entry, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${index + 1}.</td>
+                    <td>${entry.name}</td>
+                    <td>${entry.score}</td>
+                `;
+                tableElement.appendChild(row);
+            });
+        }
+
+        async function checkHighscore(finalScore) {
+            // Fetch and render both lists
+            const [allTimeScores, dailyScores] = await Promise.all([
+                fetchHighscores(false),
+                fetchHighscores(true)
+            ]);
+            renderHighscores(allTimeScores, highscoreTable);
+            renderHighscores(dailyScores, highscoreTableDaily);
+
+            // Check if score qualifies for either top 10 list (all-time OR daily)
+            const lowestAllTime = allTimeScores.length < 10 ? 0 : allTimeScores[allTimeScores.length - 1].score;
+            const lowestDaily = dailyScores.length < 10 ? 0 : dailyScores[dailyScores.length - 1].score;
+
+            // Show form if score beats either list
+            if (finalScore > lowestAllTime || finalScore > lowestDaily) {
+                newHighscoreForm.style.display = 'block';
+                playerNameInput.value = '';
+                playerNameInput.focus();
+            } else {
+                newHighscoreForm.style.display = 'none';
+            }
+        }
+
+        let isSubmitting = false; // Prevent double-clicks
+
+        submitScoreBtn.addEventListener('click', async () => {
+            const name = playerNameInput.value.trim();
+            if (!name) return;
+
+            // Prevent multiple submissions
+            if (isSubmitting) return;
+            isSubmitting = true;
+            submitScoreBtn.disabled = true;
+            submitScoreBtn.textContent = '...';
+
+            const result = await submitHighscore(name, score);
+
+            if (result && result.profanity) {
+                alert('Bitte wähle einen anderen Namen!');
+                playerNameInput.value = '';
+                playerNameInput.focus();
+                isSubmitting = false;
+                submitScoreBtn.disabled = false;
+                submitScoreBtn.textContent = 'OK';
+                return;
+            }
+
+            if (result && result.scores) {
+                renderHighscores(result.scores, highscoreTable);
+                // Also refresh daily scores
+                const dailyScores = await fetchHighscores(true);
+                renderHighscores(dailyScores, highscoreTableDaily);
+                newHighscoreForm.style.display = 'none';
+            }
+
+            // Reset state (in case form is shown again)
+            isSubmitting = false;
+            submitScoreBtn.disabled = false;
+            submitScoreBtn.textContent = 'OK';
+        });
+
+        function endGame() {
+            gameActive = false;
+            clearInterval(timerInterval);
+            cancelAnimationFrame(animationFrameId);
+
+            beers.forEach(beer => beer.remove());
+            beers = [];
+
+            if (currentWaveAnnouncement) {
+                currentWaveAnnouncement.remove();
+            }
+
+            cleanupPortals(); // Ensure no portals remain
+            disableZoomPrevention(); // Re-enable normal zoom after game
+
+            gameHud.classList.remove('active');
+            gameActiveOverlay.classList.remove('active');
+
+            // Show ending screen first
+            const endingOverlay = document.getElementById('game-ending-overlay');
+            const endingScore = document.getElementById('ending-score');
+            endingScore.textContent = score;
+            endingOverlay.classList.remove('hidden');
+
+            // After 2.5 seconds, hide ending screen and show highscore board
+            setTimeout(() => {
+                endingOverlay.classList.add('hidden');
+                document.body.classList.remove('game-active-body');
+                document.body.style.overflow = '';
+                finalScoreDisplay.textContent = score;
+                gameOverOverlay.classList.remove('hidden');
+
+                // Block buttons for 2 seconds to prevent accidental clicks
+                const endButtons = [restartBtn, document.getElementById('close-game-btn'), document.getElementById('close-game-btn-text')];
+                endButtons.forEach(btn => {
+                    btn.disabled = true;
+                    btn.style.opacity = '0.5';
+                    btn.style.cursor = 'not-allowed';
+                });
+
+                setTimeout(() => {
+                    endButtons.forEach(btn => {
+                        btn.disabled = false;
+                        btn.style.opacity = '1';
+                        btn.style.cursor = 'pointer';
+                    });
+                }, 2000);
+
+                // Check for highscore
+                checkHighscore(score);
+            }, 2500);
+        }
+
+        function restartGame() {
+            gameOverOverlay.classList.add('hidden');
+            startGame();
+        }
+
+        function closeGame() {
+            gameOverOverlay.classList.add('hidden');
+            startOverlay.classList.remove('hidden');
+        }
+
+        // startBtn listener moved to mini-game integration section
+        restartBtn.addEventListener('click', restartGame);
+        document.getElementById('close-game-btn').addEventListener('click', closeGame);
+        document.getElementById('close-game-btn-text').addEventListener('click', closeGame);
+
+        // Standalone Highscore Button Logic
+        const showHighscoresBtn = document.getElementById('show-highscores-btn');
+        const highscoreOverlay = document.getElementById('highscore-overlay');
+        const closeHighscoresBtn = document.getElementById('close-highscores-btn');
+        const closeHighscoresBtnText = document.getElementById('close-highscores-btn-text');
+        const highscoreListTable = document.getElementById('highscore-list-table');
+        const highscoreListTableDaily = document.getElementById('highscore-list-table-daily');
+
+        async function showHighscores() {
+            startOverlay.classList.add('hidden');
+            highscoreOverlay.classList.remove('hidden');
+
+            // Fetch and render both lists
+            const [allTimeScores, dailyScores] = await Promise.all([
+                fetchHighscores(false),
+                fetchHighscores(true)
+            ]);
+            renderHighscores(allTimeScores, highscoreListTable);
+            renderHighscores(dailyScores, highscoreListTableDaily);
+        }
+
+        function closeHighscores() {
+            highscoreOverlay.classList.add('hidden');
+            startOverlay.classList.remove('hidden');
+        }
+
+        showHighscoresBtn.addEventListener('click', showHighscores);
+        closeHighscoresBtn.addEventListener('click', closeHighscores);
+        closeHighscoresBtnText.addEventListener('click', closeHighscores);
+
+        // ==================== MINI-GAME INTEGRATION ====================
+        const minigameOverlay = document.getElementById('minigame-overlay');
+        const gameSelectOverlay = document.getElementById('game-select-overlay');
+        const showGameSelectBtn = document.getElementById('show-game-select-btn');
+        const backToStartBtn = document.getElementById('back-to-start-btn');
+        const startBeerJumpBtn = document.getElementById('start-beer-jump-btn');
+        const minigameRestartBtn = document.getElementById('minigame-restart-btn');
+        const minigameBackBtn = document.getElementById('minigame-back-btn');
+
+        // Show game selection overlay
+        function showGameSelect() {
+            startOverlay.classList.add('hidden');
+            gameSelectOverlay.classList.remove('hidden');
+        }
+
+        // Back to start overlay
+        function backToStart() {
+            gameSelectOverlay.classList.add('hidden');
+            startOverlay.classList.remove('hidden');
+        }
+
+        function startMiniGame(gameName) {
+            gameSelectOverlay.classList.add('hidden');
+            minigameOverlay.classList.add('active');
+            MiniGameRegistry.start(gameName, minigameOverlay);
+        }
+
+        function closeMiniGame() {
+            MiniGameRegistry.stop();
+            minigameOverlay.classList.remove('active');
+            startOverlay.classList.remove('hidden');
+        }
+
+        function restartMiniGame() {
+            if (MiniGameRegistry.activeGame) {
+                MiniGameRegistry.activeGame.reset();
+            }
+        }
+
+        showGameSelectBtn.addEventListener('click', showGameSelect);
+        backToStartBtn.addEventListener('click', backToStart);
+        startBtn.addEventListener('click', () => {
+            gameSelectOverlay.classList.add('hidden');
+            startGame();
+        });
+        startBeerJumpBtn.addEventListener('click', () => startMiniGame('beer-jump'));
+        minigameRestartBtn.addEventListener('click', restartMiniGame);
+        minigameBackBtn.addEventListener('click', closeMiniGame);
+    </script>
+
+</body>
+
+</html>
