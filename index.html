@@ -129,10 +129,17 @@
             justify-content: flex-end;
             align-items: center;
             min-height: 100vh;
+            /* Fallback for older browsers */
+            min-height: -webkit-fill-available;
+            /* Safari iOS fix */
+            min-height: 100dvh;
+            /* Modern browsers - dynamic viewport height */
             margin: 0;
             padding: clamp(0.5em, 2vw, 1.5em);
             padding-bottom: 60px;
-            overflow: hidden;
+            overflow-x: hidden;
+            overflow-y: auto;
+            /* Allow vertical scrolling on mobile */
         }
 
         .container {
