@@ -700,11 +700,19 @@
         @media (max-width: 480px) {
             body {
                 padding: 0.5em;
-                padding-bottom: 45px;
+                padding-bottom: 80px;
+                /* Increased for Safari iOS toolbar */
             }
 
             .container {
                 padding: 0.5em;
+                padding-bottom: 20px;
+                /* Extra space for contact section */
+            }
+
+            .contact-section {
+                margin-bottom: 15px;
+                /* Ensure contact section is above footer */
             }
 
             .game-hud {
@@ -1090,10 +1098,11 @@
             <li><strong>Sonntag:</strong> Geschlossen</li>
         </ul>
         <h2>Kontakt und Reservierungen</h2>
-        <div class="contact-section">
-            <a onclick="location.href='mailto:Bumsvollbar@web.de'">Bumsvollbar@web.de</a>
-            <a href="https://www.instagram.com/bumsvoll/" target="_blank">
-                <img src="instagram.jpg" alt="Instagram" class="instagram-logo">
+        <div class="contact-section" style="-webkit-box-orient: horizontal; -webkit-box-direction: normal;">
+            <a href="mailto:Bumsvollbar@web.de" style="display: inline-block; min-width: 1px;">Bumsvollbar@web.de</a>
+            <a href="https://www.instagram.com/bumsvoll/" target="_blank"
+                style="display: inline-block; min-width: 1px; -webkit-touch-callout: none;">
+                <img src="instagram.jpg" alt="Instagram" class="instagram-logo" style="display: block;">
             </a>
         </div>
     </div>
