@@ -1,0 +1,9 @@
+# Highscore data files - NEVER commit live scores
+highscores.json
+highscores_beerjump.json
+
+# Rate limiting data
+rate_limits/
+
+# Local development
+.claude/

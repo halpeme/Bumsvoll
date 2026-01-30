@@ -219,6 +219,8 @@
 
         .contact-section a {
             font-size: clamp(0.9em, 2vw, 1em);
+            color: #fff;
+            text-decoration: none;
         }
 
         footer {
@@ -369,7 +371,7 @@
             text-align: center;
             z-index: 520;
             max-width: 90%;
-            width: 320px;
+            width: 400px;
         }
 
         .minigame-gameover h2 {
@@ -700,19 +702,11 @@
         @media (max-width: 480px) {
             body {
                 padding: 0.5em;
-                padding-bottom: 80px;
-                /* Increased for Safari iOS toolbar */
+                padding-bottom: 45px;
             }
 
             .container {
                 padding: 0.5em;
-                padding-bottom: 20px;
-                /* Extra space for contact section */
-            }
-
-            .contact-section {
-                margin-bottom: 15px;
-                /* Ensure contact section is above footer */
             }
 
             .game-hud {
@@ -1011,16 +1005,16 @@
             <div style="display: flex; gap: 15px; justify-content: center;">
                 <!-- All Time Column -->
                 <div style="flex: 1; min-width: 130px;">
-                    <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">🏆 Alle Zeit</h4>
+                    <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">🏆</h4>
                     <table id="highscore-list-table" class="highscore-table">
                         <!-- All-time highscores will be inserted here -->
                     </table>
                 </div>
-                <!-- Today Column -->
+                <!-- Last 10 Column -->
                 <div style="flex: 1; min-width: 130px;">
-                    <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">📅 Heute</h4>
+                    <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">📅 Letzte 10</h4>
                     <table id="highscore-list-table-daily" class="highscore-table">
-                        <!-- Today's highscores will be inserted here -->
+                        <!-- Last 10 highscores will be inserted here -->
                     </table>
                 </div>
             </div>
@@ -1069,11 +1063,11 @@
                         <!-- All-time highscores will be inserted here -->
                     </table>
                 </div>
-                <!-- Today Column -->
+                <!-- Last 10 Column -->
                 <div style="flex: 1; min-width: 130px;">
-                    <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">📅 Heute</h4>
+                    <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">📅 Letzte 10</h4>
                     <table id="highscore-table-daily" class="highscore-table">
-                        <!-- Today's highscores will be inserted here -->
+                        <!-- Last 10 highscores will be inserted here -->
                     </table>
                 </div>
             </div>
@@ -1983,7 +1977,7 @@
         // Highscore functions
         async function fetchHighscores(daily = false) {
             try {
-                const url = daily ? 'highscore.php?daily=true' : 'highscore.php';
+                const url = daily ? 'highscore.php?recent=true' : 'highscore.php';
                 const response = await fetch(url);
                 const scores = await response.json();
                 return scores;
@@ -2011,10 +2005,16 @@
             }
         }
 
-        function renderHighscores(scores, tableElement) {
+        function formatDate(dateString) {
+            if (!dateString) return '';
+            const [year, month, day] = dateString.split('-');
+            return `${day}.${month}`;
+        }
+
+        function renderHighscores(scores, tableElement, showDate = false) {
             tableElement.innerHTML = '';
             if (scores.length === 0) {
-                tableElement.innerHTML = '<tr><td colspan="3" style="color: #666; font-style: italic;">Keine Einträge</td></tr>';
+                tableElement.innerHTML = `<tr><td colspan="${showDate ? 4 : 3}" style="color: #666; font-style: italic;">Keine Einträge</td></tr>`;
                 return;
             }
 
@@ -2024,6 +2024,7 @@
                     <td>${index + 1}.</td>
                     <td>${entry.name}</td>
                     <td>${entry.score}</td>
+                    ${showDate ? `<td>${formatDate(entry.date)}</td>` : ''}
                 `;
                 tableElement.appendChild(row);
             });
@@ -2036,7 +2037,7 @@
                 fetchHighscores(true)
             ]);
             renderHighscores(allTimeScores, highscoreTable);
-            renderHighscores(dailyScores, highscoreTableDaily);
+            renderHighscores(dailyScores, highscoreTableDaily, true);
 
             // Check if score qualifies for either top 10 list (all-time OR daily)
             const lowestAllTime = allTimeScores.length < 10 ? 0 : allTimeScores[allTimeScores.length - 1].score;
@@ -2080,7 +2081,7 @@
                 renderHighscores(result.scores, highscoreTable);
                 // Also refresh daily scores
                 const dailyScores = await fetchHighscores(true);
-                renderHighscores(dailyScores, highscoreTableDaily);
+                renderHighscores(dailyScores, highscoreTableDaily, true);
                 newHighscoreForm.style.display = 'none';
             }
 
@@ -2176,7 +2177,7 @@
                 fetchHighscores(true)
             ]);
             renderHighscores(allTimeScores, highscoreListTable);
-            renderHighscores(dailyScores, highscoreListTableDaily);
+            renderHighscores(dailyScores, highscoreListTableDaily, true);
         }
 
         function closeHighscores() {

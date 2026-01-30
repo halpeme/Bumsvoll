@@ -5,13 +5,86 @@ header('Access-Control-Allow-Methods: GET, POST');
 header('Access-Control-Allow-Headers: Content-Type');
 
 // Determine which game's highscores to use
+// Check GET first, then POST body
 $game = isset($_GET['game']) ? $_GET['game'] : 'beer';
+
+// For POST requests, also check the JSON body
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $postData = json_decode(file_get_contents('php://input'), true);
+    if (isset($postData['game'])) {
+        $game = $postData['game'];
+    }
+}
+
 $validGames = ['beer', 'beerjump'];
 if (!in_array($game, $validGames)) {
     $game = 'beer';
 }
 
 $file = $game === 'beerjump' ? 'highscores_beerjump.json' : 'highscores.json';
+
+// ===== FILE LOCKING HELPERS =====
+function readJsonFileLocked($filepath) {
+    if (!file_exists($filepath)) {
+        return [];
+    }
+    $handle = fopen($filepath, 'r');
+    if (!$handle) {
+        return [];
+    }
+    flock($handle, LOCK_SH); // Shared lock for reading
+    $content = fread($handle, filesize($filepath) ?: 1);
+    flock($handle, LOCK_UN);
+    fclose($handle);
+    $data = json_decode($content, true);
+    return is_array($data) ? $data : [];
+}
+
+function writeJsonFileLocked($filepath, $data) {
+    $handle = fopen($filepath, 'c'); // Create if not exists
+    if (!$handle) {
+        return false;
+    }
+    flock($handle, LOCK_EX); // Exclusive lock for writing
+    ftruncate($handle, 0);
+    fwrite($handle, json_encode($data));
+    fflush($handle);
+    flock($handle, LOCK_UN);
+    fclose($handle);
+    return true;
+}
+
+// ===== RATE LIMITING =====
+function checkRateLimit($ip, $maxRequests = 10, $windowSeconds = 3600) {
+    $rateLimitDir = __DIR__ . '/rate_limits';
+    if (!is_dir($rateLimitDir)) {
+        mkdir($rateLimitDir, 0755, true);
+    }
+
+    $rateLimitFile = $rateLimitDir . '/' . md5($ip) . '.json';
+    $now = time();
+    $requests = [];
+
+    if (file_exists($rateLimitFile)) {
+        $data = json_decode(file_get_contents($rateLimitFile), true);
+        if (is_array($data)) {
+            // Filter out expired entries
+            $requests = array_filter($data, function($timestamp) use ($now, $windowSeconds) {
+                return ($now - $timestamp) < $windowSeconds;
+            });
+        }
+    }
+
+    if (count($requests) >= $maxRequests) {
+        return false; // Rate limit exceeded
+    }
+
+    // Add current request
+    $requests[] = $now;
+    file_put_contents($rateLimitFile, json_encode(array_values($requests)));
+
+    return true;
+}
 
 // Initialize file if not exists
 if (!file_exists($file)) {
@@ -20,9 +93,7 @@ if (!file_exists($file)) {
 
 // Handle GET request (Fetch scores)
 if ($_SERVER['REQUEST_METHOD'] === 'GET') {
-    $scores = json_decode(file_get_contents($file), true);
-    if (!$scores)
-        $scores = [];
+    $scores = readJsonFileLocked($file);
 
     // Filter for daily scores if requested
     if (isset($_GET['daily']) && $_GET['daily'] === 'true') {
@@ -31,6 +102,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
             return isset($s['date']) && $s['date'] === $today;
         });
         $scores = array_values($scores); // Re-index array
+    }
+
+    // Filter for recent scores if requested
+    if (isset($_GET['recent']) && $_GET['recent'] === 'true') {
+        // Sort by date descending (most recent first)
+        usort($scores, function ($a, $b) {
+            $dateA = isset($a['date']) ? $a['date'] : '1970-01-01';
+            $dateB = isset($b['date']) ? $b['date'] : '1970-01-01';
+            return strcmp($dateB, $dateA); // Descending
+        });
+        echo json_encode(array_slice($scores, 0, 10));
+        exit;
     }
 
     // Sort by score descending
@@ -44,7 +127,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
 // Handle POST request (Submit score)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $input = json_decode(file_get_contents('php://input'), true);
+    // Check rate limit (10 submissions per hour per IP)
+    $clientIP = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? 'unknown';
+    if (!checkRateLimit($clientIP)) {
+        http_response_code(429);
+        echo json_encode(['error' => 'Too many requests. Please try again later.']);
+        exit;
+    }
+
+    // Reuse the $postData from above if it exists, otherwise decode
+    $input = isset($postData) ? $postData : json_decode(file_get_contents('php://input'), true);
 
     if (!isset($input['name']) || !isset($input['score'])) {
         http_response_code(400);
@@ -52,7 +144,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    $name = substr(strip_tags(trim($input['name'])), 0, 15); // Sanitize & limit length
+    $name = htmlspecialchars(substr(strip_tags(trim($input['name'])), 0, 15), ENT_QUOTES, 'UTF-8'); // Sanitize, encode & limit length
     $score = intval($input['score']);
 
     if (empty($name) || $score < 0 || $score > 1000000) { // Max 1 million
@@ -95,399 +187,50 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         return $str;
     }
 
-    // Extensive bad word list (German + English + Bavarian)
+    // Simplified bad word list - essential terms only
     $badWords = [
-        // === GERMAN - Nazi/Political ===
+        // Nazi/Political (keep all - zero tolerance)
         'hitler',
         'nazi',
-        'nsdap',
         'heil',
-        'reich',
-        'drittes',
-        'fuhrer',
-        'führer',
+        'nsdap',
         'hakenkreuz',
         'swastika',
-        'goebels',
-        'goebbels',
-        'himmler',
-        'mengele',
-        'ss',
-        'gestapo',
-        'auschwitz',
-        'holocaust',
-        'vergasen',
-        'juden',
 
-        // === GERMAN - General Profanity ===
-        'arsch',
-        'arschloch',
-        'arschgeige',
-        'arschgesicht',
-        'arschkriecher',
-        'scheiße',
-        'scheisse',
-        'scheiss',
-        'beschissen',
-        'anscheissen',
-        'fick',
-        'ficken',
-        'ficker',
-        'gefickt',
-        'verfickt',
-        'abgefuckt',
-        'fickfehler',
+        // Worst German profanity
         'hurensohn',
-        'hure',
-        'nutte',
-        'dirne',
-        'prostituierte',
-        'bordsteinschwalbe',
         'fotze',
-        'muschi',
-        'möse',
-        'mose',
-        'votze',
-        'fott',
         'wichser',
-        'wichsen',
-        'gewichst',
-        'wichse',
-        'schwanz',
-        'pimmel',
-        'lansen',
-        'johannes',
-        'glied',
-        'titten',
-        'brüste',
-        'möpse',
-
-        // === GERMAN - Insults ===
-        'schwuchtel',
-        'schwuler',
-        'schwul',
-        'lesbe',
-        'homo',
-        'tunte',
-        'warmer',
+        'arschloch',
         'missgeburt',
-        'fehlgeburt',
-        'abtreibung',
-        'spast',
-        'spasti',
-        'spastiker',
-        'behindert',
-        'behinderter',
-        'krüppel',
-        'mongo',
-        'mongole',
-        'downie',
-        'idiot',
-        'vollidiot',
-        'volldepp',
-        'depp',
-        'dummkopf',
-        'blödmann',
-        'dödel',
-        'pisser',
-        'pisse',
-        'anpissen',
-        'kacke',
-        'kackbratze',
-        'kacknoob',
-        'schlampe',
-        'flittchen',
-        'luder',
-        'bastard',
-        'bankert',
-        'wechselbalg',
-        'penner',
-        'obdachloser',
-        'hartzer',
-        'assi',
-        'asozial',
-        'asozialer',
-        'asi',
-        'dreck',
-        'dreckig',
-        'drecksau',
-        'dreckstück',
-        'dreckskerl',
-        'sau',
-        'sauhund',
-        'saukerl',
-        'saumensch',
-        'schwein',
-        'ferkel',
-        'miststück',
-        'mistkerl',
-        'trottel',
-        'volltrottel',
-        'vollhorst',
-        'horst',
-        'vollpfosten',
-        'pfosten',
-        'spacko',
-        'spacken',
-        'lappen',
-        'lusche',
-        'wixer',
-        'opfer',
-        'loser',
-        'versager',
-        'hackfresse',
-        'fratze',
-        'fresse',
-        'schnauze',
 
-        // === GERMAN - Racist/Ethnic Slurs ===
-        'kanake',
-        'kanacke',
-        'kameltreiber',
-        'neger',
-        'mohr',
-        'bimbo',
-        'nigger',
-        'nigga',
-        'jude',
-        'judensau',
-        'judenpack',
-        'saujude',
-        'zigeuner',
-        'zigo',
-        'sinti',
-        'polacke',
-        'pollack',
-        'türke',
-        'kümmeltürke',
-        'knoblauchfresser',
-        'schlitzauge',
-        'gelbe',
-        'itaker',
-        'spaghettifresser',
-        'russe',
-        'iwan',
-        'kartoffel',
-        'alman',
-
-        // === BAVARIAN/AUSTRIAN DIALECT ===
-        'oaschloch',
-        'oarsch',
-        'gschissener',
-        'gschissene',
-        'depp',
-        'deif',
-        'deifl',
-        'saubua',
-        'saudackel',
-        'saufratze',
-        'gstinkerter',
-        'brunzkachel',
-        'zipfi',
-        'zipfe',
-        'wappler',
-        'tschapperl',
-        'dodl',
-        'dodel',
-        'gfrast',
-        'grattler',
-        'beidl',
-        'schleich',
-        'hurnbeidl',
-        'graffl',
-        'zuagroaster',
-
-        // === ENGLISH - Sexual ===
+        // Worst English profanity  
         'fuck',
-        'fucker',
-        'fucking',
-        'fucked',
-        'motherfucker',
-        'fuckface',
-        'clusterfuck',
-        'shit',
-        'shitty',
-        'bullshit',
-        'shithead',
-        'shitface',
-        'dipshit',
-        'horseshit',
-        'ass',
-        'asshole',
-        'asswipe',
-        'asshat',
-        'jackass',
-        'dumbass',
-        'fatass',
-        'smartass',
-        'bitch',
-        'bitchy',
-        'sonofabitch',
         'cunt',
-        'twat',
-        'dick',
-        'dickhead',
-        'dickface',
-        'dickwad',
-        'cock',
-        'cocksucker',
-        'cockhead',
-        'penis',
-        'dong',
-        'schlong',
-        'wiener',
-        'willy',
-        'pussy',
-        'vagina',
-        'vag',
-        'cooch',
-        'boob',
-        'tits',
-        'titty',
-        'titties',
-        'nipple',
-        'whore',
-        'slut',
-        'skank',
-        'tramp',
-        'hoe',
-        'hooker',
-        'jizz',
-        'cum',
-        'semen',
-        'sperm',
-        'ejaculate',
-        'blowjob',
-        'handjob',
-        'rimjob',
-        'boner',
-        'erection',
-        'orgasm',
-        'masturbate',
-        'jerkoff',
-        'wank',
-        'fap',
-
-        // === ENGLISH - Insults ===
-        'bastard',
-        'damn',
-        'dammit',
-        'crap',
-        'piss',
-        'pissed',
-        'fag',
-        'faggot',
-        'queer',
-        'homo',
-        'dyke',
-        'tranny',
-        'retard',
-        'retarded',
-        'tard',
-        'spaz',
-        'spastic',
-        'moron',
-        'imbecile',
-        'dimwit',
-        'dolt',
-        'dunce',
-        'douche',
-        'douchebag',
-        'scumbag',
-        'sleazebag',
-        'dirtbag',
-        'jerk',
-        'creep',
-        'perv',
-        'pervert',
-        'sicko',
-        'psycho',
-        'weirdo',
-        'loser',
-        'noob',
-        'newb',
-        'scrub',
-
-        // === ENGLISH - Racist/Ethnic Slurs ===
         'nigger',
         'nigga',
-        'negro',
-        'coon',
-        'darkie',
-        'spook',
-        'spic',
-        'wetback',
-        'beaner',
+        'faggot',
+        'retard',
+
+        // Racist slurs (German + English)
+        'kanake',
+        'neger',
+        'judensau',
         'chink',
-        'gook',
-        'slant',
-        'zipperhead',
+        'spic',
         'kike',
-        'heeb',
-        'yid',
-        'wop',
-        'dago',
-        'guido',
-        'cracker',
-        'honky',
-        'redneck',
-        'hillbilly',
-        'trailer trash',
-        'raghead',
-        'towelhead',
-        'sandnigger',
-        'camel jockey',
-        'paki',
-        'curry',
 
-        // === ENGLISH - Violence/Crime ===
+        // Violence/Crime
         'rape',
-        'rapist',
-        'molest',
-        'molester',
         'pedo',
-        'pedophile',
-        'paedo',
-        'paedophile',
-        'nonce',
-        'porn',
-        'porno',
-        'xxx',
-        'kill',
-        'murder',
-        'murderer',
-        'suicide',
-        'kys',
         'terrorist',
-        'terror',
-        'bomb',
-        'bomber',
-        'isis',
-        'alqaeda',
-        'jihad',
-        'hamas',
-        'drugs',
-        'cocaine',
-        'heroin',
-        'meth',
-        'crack',
-        'shooting',
-        'shooter',
-        'gunman',
+        'kys',
 
-        // === INTERNET SLANG ===
-        'stfu',
-        'gtfo',
-        'foff',
-        'wtf',
-        'lmfao',
-        'thot',
-        'simp',
-        'incel',
-        'cuck',
-        'beta',
-        'autist',
-        'autistic'
+        // Common trolling
+        'sex',
+        'porn',
+        'penis',
+        'vagina'
     ];
 
     $normalizedName = normalizeName($name);
@@ -501,9 +244,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
     // ===== END PROFANITY FILTER =====
 
-    $scores = json_decode(file_get_contents($file), true);
-    if (!$scores)
-        $scores = [];
+    $scores = readJsonFileLocked($file);
 
     $scores[] = [
         'name' => $name,
@@ -533,7 +274,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
-    file_put_contents($file, json_encode($keepScores));
+    writeJsonFileLocked($file, $keepScores);
 
     echo json_encode(['success' => true, 'scores' => array_slice($keepScores, 0, 10)]);
     exit;

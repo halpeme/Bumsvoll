@@ -103,6 +103,7 @@ class DoodleJumpGame {
 
         // Highscore state
         this.highscores = [];
+        this.recentScores = [];
         this.isNewHighscore = false;
         this.submittingScore = false;
 
@@ -185,6 +186,9 @@ class DoodleJumpGame {
 
         this.canvas.style.touchAction = 'none';
 
+        // Enable zoom prevention for mobile
+        this.enableZoomPrevention();
+
         // Fetch highscores
         this.fetchHighscores();
 
@@ -193,43 +197,107 @@ class DoodleJumpGame {
         this.gameLoop(this.lastTime);
     }
 
+    // ==================== ZOOM PREVENTION ====================
+    // These handlers block pinch-to-zoom gestures during gameplay
+    preventGestureStart(e) { e.preventDefault(); }
+    preventGestureChange(e) { e.preventDefault(); }
+    preventGestureEnd(e) { e.preventDefault(); }
+    preventMultiTouch(e) {
+        if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+        }
+    }
+    resetZoomOnClick() {
+        if (window.visualViewport && window.visualViewport.scale > 1.05) {
+            const viewport = document.querySelector('meta[name="viewport"]');
+            if (viewport) {
+                viewport.content = 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no';
+                window.scrollTo(0, 0);
+            }
+        }
+    }
+
+    enableZoomPrevention() {
+        // Bind handlers to this instance
+        this.boundZoomHandlers = {
+            gestureStart: this.preventGestureStart.bind(this),
+            gestureChange: this.preventGestureChange.bind(this),
+            gestureEnd: this.preventGestureEnd.bind(this),
+            multiTouch: this.preventMultiTouch.bind(this),
+            resetZoom: this.resetZoomOnClick.bind(this)
+        };
+        document.addEventListener('gesturestart', this.boundZoomHandlers.gestureStart, { passive: false });
+        document.addEventListener('gesturechange', this.boundZoomHandlers.gestureChange, { passive: false });
+        document.addEventListener('gestureend', this.boundZoomHandlers.gestureEnd, { passive: false });
+        document.addEventListener('touchmove', this.boundZoomHandlers.multiTouch, { passive: false });
+        document.addEventListener('click', this.boundZoomHandlers.resetZoom, true);
+        document.addEventListener('touchstart', this.boundZoomHandlers.resetZoom, true);
+    }
+
+    disableZoomPrevention() {
+        if (this.boundZoomHandlers) {
+            document.removeEventListener('gesturestart', this.boundZoomHandlers.gestureStart);
+            document.removeEventListener('gesturechange', this.boundZoomHandlers.gestureChange);
+            document.removeEventListener('gestureend', this.boundZoomHandlers.gestureEnd);
+            document.removeEventListener('touchmove', this.boundZoomHandlers.multiTouch);
+            document.removeEventListener('click', this.boundZoomHandlers.resetZoom, true);
+            document.removeEventListener('touchstart', this.boundZoomHandlers.resetZoom, true);
+        }
+    }
+
     createGameOverUI() {
         this.gameOverUI = document.createElement('div');
-        this.gameOverUI.className = 'minigame-gameover';
-        this.gameOverUI.style.display = 'none';
+        this.gameOverUI.className = 'game-overlay center hidden';
+        this.gameOverUI.style.width = '90%';
+        this.gameOverUI.style.maxWidth = '400px';
         this.gameOverUI.innerHTML = `
-            <h2>Game Over!</h2>
-            <div class="gameover-score">0</div>
-            <div class="gameover-highscore-form" style="display: none;">
-                <p style="color: #ffcc00;">🏆 Neuer Highscore!</p>
-                <div style="display: flex; gap: 8px; justify-content: center;">
+            <h3>Game Over!</h3>
+            <p>Dein Score:</p>
+            <div class="final-score">0</div>
+            <div class="highscore-container" style="display: none;">
+                <p style="color: #ffcc00; font-weight: bold;">🏆 Neuer Highscore! 🏆</p>
+                <div class="highscore-input-group">
                     <input type="text" class="highscore-input" placeholder="Dein Name" maxlength="15">
                     <button class="highscore-submit-btn">OK</button>
                 </div>
             </div>
-            <div class="gameover-highscore-list">
-                <h3>🏆 Highscores</h3>
-                <table class="highscore-table"></table>
+            <div class="highscore-container" style="max-width: 500px;">
+                <div style="display: flex; gap: 15px; justify-content: center;">
+                    <div style="flex: 1; min-width: 130px;">
+                        <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">🏆 Alle Zeit</h4>
+                        <table class="highscore-table"></table>
+                    </div>
+                    <div style="flex: 1; min-width: 130px;">
+                        <h4 style="color: #ffcc00; margin: 10px 0 5px 0; font-size: 0.9em;">📅 Letzte 10</h4>
+                        <table class="highscore-table-recent"></table>
+                    </div>
+                </div>
             </div>
+            <button class="game-btn" style="margin-top: 10px;">Nochmal spielen</button>
         `;
         this.container.appendChild(this.gameOverUI);
 
         const submitBtn = this.gameOverUI.querySelector('.highscore-submit-btn');
         const nameInput = this.gameOverUI.querySelector('.highscore-input');
+        const restartBtn = this.gameOverUI.querySelector('.game-btn');
 
         submitBtn.addEventListener('click', () => this.submitHighscore(nameInput.value));
         nameInput.addEventListener('keypress', (e) => {
             if (e.key === 'Enter') this.submitHighscore(nameInput.value);
         });
+        restartBtn.addEventListener('click', () => this.reset());
     }
 
-    async fetchHighscores() {
+    async fetchHighscores(recent = false) {
         try {
-            const response = await fetch('highscore.php?game=beerjump');
-            this.highscores = await response.json();
+            const url = recent
+                ? 'highscore.php?game=beerjump&recent=true'
+                : 'highscore.php?game=beerjump';
+            const response = await fetch(url);
+            return await response.json();
         } catch (e) {
             console.error('Error fetching highscores:', e);
-            this.highscores = [];
+            return [];
         }
     }
 
@@ -255,9 +323,20 @@ class DoodleJumpGame {
                 this.gameOverUI.querySelector('.highscore-input').value = '';
                 this.gameOverUI.querySelector('.highscore-input').focus();
             } else if (result.scores) {
-                this.highscores = result.scores;
-                this.renderHighscores();
-                this.gameOverUI.querySelector('.gameover-highscore-form').style.display = 'none';
+                // Refresh both lists
+                const [allTimeScores, recentScores] = await Promise.all([
+                    this.fetchHighscores(false),
+                    this.fetchHighscores(true)
+                ]);
+                this.highscores = allTimeScores;
+                this.recentScores = recentScores;
+
+                const allTimeTable = this.gameOverUI.querySelector('.highscore-table');
+                const recentTable = this.gameOverUI.querySelector('.highscore-table-recent');
+                this.renderHighscores(allTimeScores, allTimeTable, false);
+                this.renderHighscores(recentScores, recentTable, true);
+                const forms = this.gameOverUI.querySelectorAll('.highscore-container');
+                forms[0].style.display = 'none';
             }
         } catch (e) {
             console.error('Error submitting score:', e);
@@ -268,30 +347,45 @@ class DoodleJumpGame {
         submitBtn.textContent = 'OK';
     }
 
-    renderHighscores() {
-        const table = this.gameOverUI.querySelector('.highscore-table');
-        if (!this.highscores || this.highscores.length === 0) {
-            table.innerHTML = '<tr><td colspan="3" style="color: #666;">Keine Einträge</td></tr>';
+    formatDate(dateString) {
+        if (!dateString) return '';
+        const [year, month, day] = dateString.split('-');
+        return `${day}.${month}`;
+    }
+
+    renderHighscores(scores, tableElement, showDate = false) {
+        if (!scores || scores.length === 0) {
+            tableElement.innerHTML = `<tr><td colspan="${showDate ? 4 : 3}" style="color: #666;">Keine Einträge</td></tr>`;
             return;
         }
 
-        table.innerHTML = this.highscores.slice(0, 10).map((entry, index) => `
+        tableElement.innerHTML = scores.slice(0, 10).map((entry, index) => `
             <tr>
                 <td>${index + 1}.</td>
                 <td>${entry.name}</td>
                 <td>${entry.score}</td>
+                ${showDate ? `<td>${this.formatDate(entry.date)}</td>` : ''}
             </tr>
         `).join('');
     }
 
-    showGameOver() {
-        this.gameOverUI.style.display = 'block';
-        this.gameOverUI.querySelector('.gameover-score').textContent = this.score;
+    async showGameOver() {
+        this.gameOverUI.classList.remove('hidden');
+        this.gameOverUI.querySelector('.final-score').textContent = this.score;
+
+        // Fetch both lists
+        const [allTimeScores, recentScores] = await Promise.all([
+            this.fetchHighscores(false),
+            this.fetchHighscores(true)
+        ]);
+        this.highscores = allTimeScores;
+        this.recentScores = recentScores;
 
         const lowestScore = this.highscores.length < 10 ? 0 : this.highscores[this.highscores.length - 1].score;
         this.isNewHighscore = this.score > lowestScore;
 
-        const form = this.gameOverUI.querySelector('.gameover-highscore-form');
+        const forms = this.gameOverUI.querySelectorAll('.highscore-container');
+        const form = forms[0]; // First container is the form
         if (this.isNewHighscore) {
             form.style.display = 'block';
             this.gameOverUI.querySelector('.highscore-input').value = '';
@@ -300,11 +394,14 @@ class DoodleJumpGame {
             form.style.display = 'none';
         }
 
-        this.renderHighscores();
+        const allTimeTable = this.gameOverUI.querySelector('.highscore-table');
+        const recentTable = this.gameOverUI.querySelector('.highscore-table-recent');
+        this.renderHighscores(allTimeScores, allTimeTable, false);
+        this.renderHighscores(recentScores, recentTable, true);
     }
 
     hideGameOver() {
-        this.gameOverUI.style.display = 'none';
+        this.gameOverUI.classList.add('hidden');
     }
 
     updateDifficulty() {
@@ -793,6 +890,9 @@ class DoodleJumpGame {
             this.canvas.removeEventListener('pointerleave', this.boundHandlers.pointerUp);
         }
         window.removeEventListener('resize', this.boundHandlers.resize);
+
+        // Disable zoom prevention
+        this.disableZoomPrevention();
 
         if (this.canvas && this.canvas.parentNode) {
             this.canvas.parentNode.removeChild(this.canvas);
