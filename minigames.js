@@ -355,16 +355,15 @@ class DoodleJumpGame {
 
     renderHighscores(scores, tableElement, showDate = false) {
         if (!scores || scores.length === 0) {
-            tableElement.innerHTML = `<tr><td colspan="${showDate ? 4 : 3}" style="color: #666;">Keine Einträge</td></tr>`;
+            tableElement.innerHTML = `<tr><td colspan="3" style="color: #666;">Keine Einträge</td></tr>`;
             return;
         }
 
         tableElement.innerHTML = scores.slice(0, 10).map((entry, index) => `
             <tr>
-                <td>${index + 1}.</td>
+                ${showDate ? `<td>${this.formatDate(entry.date)}</td>` : `<td>${index + 1}.</td>`}
                 <td>${entry.name}</td>
                 <td>${entry.score}</td>
-                ${showDate ? `<td>${this.formatDate(entry.date)}</td>` : ''}
             </tr>
         `).join('');
     }

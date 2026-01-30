@@ -106,11 +106,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'GET') {
 
     // Filter for recent scores if requested
     if (isset($_GET['recent']) && $_GET['recent'] === 'true') {
-        // Sort by date descending (most recent first)
+        // Sort by timestamp descending (most recent first)
         usort($scores, function ($a, $b) {
-            $dateA = isset($a['date']) ? $a['date'] : '1970-01-01';
-            $dateB = isset($b['date']) ? $b['date'] : '1970-01-01';
-            return strcmp($dateB, $dateA); // Descending
+            $timestampA = isset($a['timestamp']) ? $a['timestamp'] : null;
+            $timestampB = isset($b['timestamp']) ? $b['timestamp'] : null;
+
+            // Both have timestamps - compare them
+            if ($timestampA !== null && $timestampB !== null) {
+                return $timestampB - $timestampA;
+            }
+
+            // Only A has timestamp - A is more recent
+            if ($timestampA !== null && $timestampB === null) {
+                return -1;
+            }
+
+            // Only B has timestamp - B is more recent
+            if ($timestampA === null && $timestampB !== null) {
+                return 1;
+            }
+
+            // Neither has timestamp - fallback to date comparison
+            $dateA = isset($a['date']) ? $a['date'] : '';
+            $dateB = isset($b['date']) ? $b['date'] : '';
+
+            $dateComparison = strcmp($dateB, $dateA); // Descending (most recent first)
+
+            if ($dateComparison !== 0) {
+                return $dateComparison;
+            }
+
+            // Same date, no timestamp - sort by score
+            return $b['score'] - $a['score'];
         });
         echo json_encode(array_slice($scores, 0, 10));
         exit;
@@ -249,7 +276,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $scores[] = [
         'name' => $name,
         'score' => $score,
-        'date' => date('Y-m-d')
+        'date' => date('Y-m-d'),
+        'timestamp' => time()
     ];
 
     // Sort all scores by score descending

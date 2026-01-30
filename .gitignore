@@ -1,9 +1,17 @@
 # Highscore data files - NEVER commit live scores
 highscores.json
 highscores_beerjump.json
+highscores_backup_*.json
+highscores_beerjump_backup_*.json
 
 # Rate limiting data
 rate_limits/
 
 # Local development
 .claude/
+
+# Test files
+test_*.html
+
+# Windows artifacts
+nul

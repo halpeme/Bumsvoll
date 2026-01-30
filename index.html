@@ -2014,17 +2014,16 @@
         function renderHighscores(scores, tableElement, showDate = false) {
             tableElement.innerHTML = '';
             if (scores.length === 0) {
-                tableElement.innerHTML = `<tr><td colspan="${showDate ? 4 : 3}" style="color: #666; font-style: italic;">Keine Einträge</td></tr>`;
+                tableElement.innerHTML = `<tr><td colspan="3" style="color: #666; font-style: italic;">Keine Einträge</td></tr>`;
                 return;
             }
 
             scores.slice(0, 10).forEach((entry, index) => {
                 const row = document.createElement('tr');
                 row.innerHTML = `
-                    <td>${index + 1}.</td>
+                    ${showDate ? `<td>${formatDate(entry.date)}</td>` : `<td>${index + 1}.</td>`}
                     <td>${entry.name}</td>
                     <td>${entry.score}</td>
-                    ${showDate ? `<td>${formatDate(entry.date)}</td>` : ''}
                 `;
                 tableElement.appendChild(row);
             });
